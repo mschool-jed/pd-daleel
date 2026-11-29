@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليلك للتطوير المهني</title>
+<meta name="description" content="دليل مبسّط لأوعية التطوير المهني وطريقة احتساب نقاطها للترقية، مع حاسبة نقاط للمعلمين والمعلمات.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: واثق · سهل · حيّ · منتمٍ — مرجع عملي للمعلم والمعلمة
+   IDEA: ملف نقاط المعلم (سجل يتعبأ حتى الترقية)
+   PICTURE: جزيرة داكنة تعرض ملفاً يتعبأ نحو 175 نقطة + حاسبة حيّة
+   COLOUR and TYPE: teal/green هوية، لون لكل وعاء، Rubik ثقيل مع نص خفيف
+   LAYOUT: أقسام فاتحة وداكنة متناوبة، بنتو، بطاقات أوعية بتشريح واحد */
+:root{color-scheme:light;--glass:rgba(255,255,255,.88);--th:#F8FAFC;--warm:#FFF7ED;--glow:rgba(20,184,166,.12);--em:var(--b6);
+--bg:#F4F7FB;--surface:#fff;--mint:#E6F6F3;--hl:#CCFBF1;--border:#E2E8F0;--ink:#0F172A;--muted:#566275;
+--b5:#14B8A6;--b6:#0D9488;--b7:#0F766E;--b8:#115E59;--g1:#DCFCE7;
+--navy:#13203A;--navy2:#1B2A47;--onn:#F1F5F9;--onnm:#A3B1C6;--ok:#4ADE80;--gold:#FACC15;
+--indigo:#3D2F9E;--indigo2:#241F66;
+--r-md:16px;--r-lg:20px;--r-xl:28px;
+--sh:0 10px 30px rgba(15,23,42,.06);--shf:0 12px 28px rgba(15,23,42,.14);--shc:0 14px 30px rgba(13,148,136,.32);--shi:0 30px 60px rgba(15,23,42,.28);
+--font:"Rubik","Readex Pro","Tajawal",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--font);overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding-block:clamp(40px,6vw,80px)}
+.dark{background:var(--navy);color:var(--onn)}
+.bar{background:var(--navy);color:var(--onn);padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 0;text-align:center}
+.bt{font-size:12.5px;line-height:1.7;color:var(--onnm);text-wrap:balance}
+.bt i{font-style:normal;margin:0 8px;opacity:.6}
+.bt a{color:var(--ok);font-weight:500;text-underline-offset:3px;white-space:nowrap}
+@media(max-width:600px){.bar{flex-direction:column}.bar b{margin-inline-end:0}.bt{font-size:12px;max-width:34ch}}
+.bar b{display:inline-flex;align-items:center;white-space:nowrap;line-height:1.4;background:var(--ok);color:var(--navy);border-radius:999px;padding:6px 18px;font-size:16px;font-weight:800;margin:4px 0;margin-inline-end:10px;vertical-align:middle}
+/* nav */
+.nav{position:sticky;top:10px;z-index:20;margin:12px auto 0;max-width:1180px;padding:0 max(4vw,16px)}
+.nav>div{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--r-xl);box-shadow:var(--sh);padding:10px 14px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{width:62px;height:62px;object-fit:contain;flex:none}
+.logo .lg-d,:root[data-mode=dark] .logo .lg-l{display:none}:root[data-mode=dark] .logo .lg-d{display:block}
+.logo b{display:block;font-size:16px;line-height:1.2}.logo small{color:var(--muted);font-size:12px}
+.links{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+.links a{text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:12px;color:var(--muted)}
+.links a:hover,.links a.on{background:var(--mint);color:var(--b7)}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:12px;font:700 15px var(--font);padding:10px 16px;text-decoration:none;cursor:pointer;border:1px solid transparent;min-height:44px}
+.btn-p{background:linear-gradient(135deg,var(--b5),var(--b7));color:#fff;box-shadow:var(--shc)}
+.btn-o{background:var(--surface);border-color:var(--border);color:var(--ink)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--b5);outline-offset:2px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:56px 40px;position:relative}
+.hero:before{content:"";position:absolute;width:min(420px,70vw);height:260px;background:var(--glow);filter:blur(80px);top:40px;right:0;z-index:-1}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 12px 6px 6px;font-size:13px;font-weight:500;color:var(--muted)}
+.pill b{background:var(--g1);color:#15803D;border-radius:999px;padding:3px 10px;font-size:11px}
+h1{font-size:clamp(38px,5.6vw,68px);line-height:1.25;font-weight:900;margin:18px 0 14px;text-wrap:balance}
+.mark{position:relative;background:linear-gradient(90deg,var(--em),var(--b5));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark:after{content:"";position:absolute;inset:auto -4px 6px;height:.28em;background:var(--hl);z-index:-1;border-radius:6px}
+.lead{font-size:clamp(17px,1.6vw,19px);line-height:1.9;color:var(--muted);text-wrap:balance;margin:0 0 24px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.cta{display:flex;align-items:center;gap:12px;border-radius:var(--r-lg);padding:12px 18px;text-decoration:none;min-height:56px}
+.cta i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-style:normal}
+.cta b{display:block;font-size:17px;line-height:1.3}.cta small{font-size:12px;opacity:.85}
+.cta.p{background:linear-gradient(135deg,var(--b5),var(--b7));color:#fff;box-shadow:var(--shc)}.cta.p i{background:rgba(255,255,255,.18)}
+.cta.s{background:var(--surface);border:1px solid var(--border)}.cta.s i{background:var(--mint);color:var(--b7)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh);margin-top:28px}
+.stats div{padding:14px 10px;text-align:center;border-inline-start:1px solid var(--border)}
+.stats div:first-child{border:0}
+.stats b{display:block;font-size:25px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--b7)}
+.stats span{font-size:12px;color:var(--muted)}
+/* island */
+.island{background:var(--navy);color:var(--onn);border-radius:var(--r-xl);box-shadow:var(--shi);padding:22px;position:relative}
+.island h3{margin:0;font-size:18px;display:flex;align-items:center;gap:8px}
+.island .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tagd{font-size:11px;font-weight:700;border-radius:999px;padding:4px 10px;background:rgba(74,222,128,.14);color:var(--ok)}
+.row{display:flex;align-items:center;gap:12px;background:var(--navy2);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.row i{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font:700 15px var(--font);font-style:normal;flex:none}
+.row div{flex:1}.row b{font-size:14px;display:block}.row small{font-size:12px;color:var(--onnm)}
+.row em{font-style:normal;font-weight:800;color:var(--ok);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.fade{opacity:.55}
+.prog{margin-top:14px}.prog .t{display:flex;justify-content:space-between;font-size:13px;color:var(--onnm)}
+.track{height:10px;border-radius:99px;background:var(--navy2);overflow:hidden;margin-top:6px}
+.track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--b7),var(--b5))}
+.chip{position:absolute;background:var(--surface);color:var(--ink);border-radius:14px;box-shadow:var(--shf);padding:8px 12px;font-size:13px;font-weight:700;display:flex;gap:8px;align-items:center}
+.chip i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-style:normal;background:var(--mint);color:var(--b7)}
+.c1{top:-16px;left:-14px}.c2{bottom:-18px;right:18px}
+/* section label */
+.label{display:flex;align-items:center;gap:14px;margin-bottom:20px;color:var(--muted);font-weight:700;font-size:14px}
+.label:after{content:"";flex:1;height:1px;background:var(--border)}
+.dark .label{color:var(--onnm)}.dark .label:after{background:rgba(255,255,255,.12)}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.3;font-weight:800;margin:0 0 8px;text-wrap:balance}
+h2 em{font-style:normal;color:var(--em)}.dark h2 em{color:var(--ok)}
+.sub{color:var(--muted);margin:0 0 28px;max-width:66ch}.dark .sub{color:var(--onnm)}
+/* vessel cards */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh);padding:20px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.card>*{position:relative}
+.ghost{position:absolute!important;left:10px;bottom:-34px;font-size:140px;font-weight:900;line-height:1;opacity:.07;pointer-events:none}
+.ct{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.tile{width:46px;height:46px;border-radius:12px;display:grid;place-items:center}
+.tile svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tp{font-size:11px;font-weight:700;border-radius:999px;padding:5px 10px}
+.card h3{font-size:21px;margin:0 0 4px}
+.card p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.big{font-size:32px;font-weight:800;line-height:1.1}.big small{font-size:15px;font-weight:500;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);margin:6px 0 14px}
+.acts{list-style:none;padding:0;margin:0 0 16px;font-size:14px}
+.acts li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--border)}
+.acts li b{white-space:nowrap}
+.card .btns{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.hb{color:#fff;border-radius:10px;padding:9px 14px;font:700 14px var(--font);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.gb{border:1px solid var(--border);border-radius:10px;padding:9px 14px;font:700 14px var(--font);text-decoration:none;background:var(--surface);color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+/* bento */
+.bento{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+.feat{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(150deg,var(--indigo),var(--indigo2));color:#fff;border-radius:var(--r-xl);padding:28px;position:relative;overflow:hidden}
+.feat:before,.feat:after{content:"";position:absolute;border:2px solid rgba(255,255,255,.08);border-radius:50%}
+.feat:before{width:320px;height:320px;left:-90px;top:-120px}.feat:after{width:200px;height:200px;left:-30px;top:-60px}
+.feat>*{position:relative}
+.ytag{background:var(--gold);color:#3a2a00;font-size:11px;font-weight:700;border-radius:999px;padding:5px 10px;display:inline-block}
+.feat h3{font-size:30px;margin:12px 0 4px;line-height:1.3}.feat p{color:#D5D2F5;margin:0 0 16px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;list-style:none;padding:0;margin:0 0 20px;font-size:14px}
+.checks li{display:flex;gap:8px;align-items:flex-start}
+.checks li:before{content:"✓";flex:none;width:22px;height:22px;border-radius:7px;background:var(--gold);color:#3a2a00;display:grid;place-items:center;font-size:12px;font-weight:900}
+.inner{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:16px;margin-bottom:20px}
+.inner div{padding:14px;text-align:center;border-inline-start:1px solid rgba(255,255,255,.12)}.inner div:first-child{border:0}
+.inner b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.inner span{font-size:12px;color:#D5D2F5}
+.ybtn{background:var(--gold);color:#3a2a00}
+.stack2{display:grid;gap:18px}
+.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+.split div{border-radius:12px;padding:10px 6px;text-align:center;font-size:12px}
+.split b{display:block;font-size:22px;line-height:1.2}
+/* table */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:600 14px var(--font);border:1px solid var(--border);background:var(--surface);color:var(--muted);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tbl{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--th);text-align:start;font-weight:700;color:var(--muted);font-size:13px;padding:12px 14px;border-bottom:1px solid var(--border)}
+td{padding:12px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td b.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-inline-end:6px}
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.panel{background:var(--navy2);border:1px solid rgba(255,255,255,.08);border-radius:var(--r-xl);padding:22px}
+.panel h3{margin:0 0 14px;font-size:19px}
+.fl{display:block;font-size:13px;color:var(--onnm);margin:0 0 6px;font-weight:500}
+select,input{font:16px var(--font);width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:#0E182D;color:var(--onn);padding:10px 12px;min-height:46px}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.f1{margin-bottom:12px}
+.seg{display:flex;background:#0E182D;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;font:600 14px var(--font);background:none;border:0;color:var(--onnm);border-radius:9px;min-height:38px;cursor:pointer}
+.seg button.on{background:#fff;color:var(--navy)}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+.ck{display:flex;align-items:center;gap:10px;font-size:14px;margin:4px 0 14px;cursor:pointer}
+.ck input{width:20px;height:20px;min-height:0;accent-color:var(--b5)}
+.warn{font-size:13px;color:var(--gold);min-height:20px;margin:-4px 0 10px}
+.prev{font-size:14px;color:var(--onnm);margin-bottom:12px}.prev b{color:var(--ok);font-size:18px}
+.list{list-style:none;padding:0;margin:14px 0 0;max-height:300px;overflow:auto}
+.list li{display:flex;gap:10px;align-items:center;background:#0E182D;border-radius:12px;padding:9px 12px;margin-bottom:6px;font-size:13px}
+.list li div{flex:1}.list li small{color:var(--onnm);display:block}
+.list li em{font-style:normal;font-weight:800;color:var(--ok);white-space:nowrap}
+.x{background:none;border:0;color:var(--onnm);font-size:20px;cursor:pointer;width:36px;height:36px;border-radius:9px}
+.x:hover{background:rgba(255,255,255,.08);color:#fff}
+.empty{color:var(--onnm);font-size:14px;text-align:center;padding:16px;border:1px dashed rgba(255,255,255,.16);border-radius:12px}
+.total{display:flex;align-items:baseline;gap:10px;margin:4px 0 4px}
+.total b{font-size:clamp(48px,7vw,72px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.total span{color:var(--onnm)}
+.verdict{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px;margin:8px 0 16px}
+.meter{margin-bottom:14px}.meter .t{display:flex;justify-content:space-between;font-size:14px}
+.meter .t span{color:var(--onnm);font-variant-numeric:tabular-nums}
+.meter .track{background:#0E182D}
+.meter.done .track span{background:linear-gradient(90deg,#15803D,var(--ok))}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tools button{font:600 13px var(--font);background:none;border:1px solid rgba(255,255,255,.18);color:var(--onn);border-radius:10px;padding:8px 12px;cursor:pointer;min-height:40px}
+.myfile{margin-top:16px;border-top:1px solid rgba(255,255,255,.1);padding-top:16px}
+.mfh{margin-bottom:12px}.mfh b{display:block;font-size:16px}.mfh small{color:var(--onnm);font-size:13px}
+.mfb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.mfb .btn{justify-content:center}.mfb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mfo{background:transparent;border-color:rgba(255,255,255,.22);color:var(--onn)}
+.mfs{font-size:12.5px;color:var(--onnm);margin:10px 0 0;min-height:20px}
+.mfs.ok{color:var(--ok)}.mfs.err{color:#FCA5A5}
+#who{margin-bottom:0}
+.note{font-size:12px;color:var(--onnm);margin-top:12px}
+/* min table */
+.ranks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rk{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh);padding:20px}
+.rk h3{margin:0 0 2px;font-size:20px}.rk>small{color:var(--muted);font-size:13px}
+.rk .big{margin:12px 0 10px;color:var(--b7)}
+.req{list-style:none;padding:0;margin:0;font-size:14px}
+.req li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--border)}
+.req li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.rk.adv{border-color:#C7D2FE}.rk.adv .big{color:var(--indigo)}
+/* examples */
+.ex{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh);padding:18px}
+.ex h4{margin:8px 0 6px;font-size:17px}.ex p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.eq{font-size:15px;background:var(--bg);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.eq b{color:var(--b7);font-variant-numeric:tabular-nums}
+.svc{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;box-shadow:var(--sh)}
+.svc div{flex:1}.svc b{display:block;font-size:15px}.svc small{color:var(--muted);font-size:13px}
+.svc .tile{width:42px;height:42px;flex:none}
+.svc:after{content:"‹";color:var(--muted);font-size:22px}
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:0;counter-reset:r}
+.rules li{counter-increment:r;display:flex;gap:14px;align-items:center;background:var(--navy2);border-radius:16px;padding:14px 16px;font-size:15px}
+.rules li:before{content:counter(r);flex:none;width:36px;height:36px;border-radius:10px;background:rgba(250,204,21,.14);color:var(--gold);display:grid;place-items:center;font-weight:800}
+/* faq */
+details{background:var(--surface);border:1px solid var(--border);border-radius:16px;margin-bottom:10px;padding:0 18px}
+summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary:after{content:"+";color:var(--b6);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin:0 0 16px;color:var(--muted)}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:28px 16px 40px;border-top:1px solid var(--border)}
+footer a{color:var(--b7)}
+.credit{margin-top:8px;font-size:12.5px;letter-spacing:.2px}.credit b{color:var(--ink);font-weight:700}
+@media(max-width:960px){.hero,.bento,.calc{grid-template-columns:minmax(0,1fr)}.grid3,.ranks{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}}
+@media(max-width:600px){.grid3,.ranks,.rules,.checks{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border:0}.stats div{border-top:1px solid var(--border)}.stats div:nth-child(-n+2){border-top:0}.f2{grid-template-columns:minmax(0,1fr)}.nav .btn-o{display:none}.c1{left:6px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--border)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.5em;color:var(--muted);font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track span{transition:none!important}}
+.track span{transition:width .6s ease}
+:root[data-mode=dark]{color-scheme:dark;--bg:#0B1220;--surface:#131C2E;--mint:rgba(20,184,166,.16);--hl:rgba(20,184,166,.28);--border:#26324A;--ink:#E6EDF6;--muted:#A3B1C6;
+--navy:#050A14;--navy2:#111B2E;--glass:rgba(19,28,46,.86);--th:#18233A;--warm:rgba(249,115,22,.12);--glow:rgba(20,184,166,.18);--em:#2DD4BF;--g1:rgba(74,222,128,.15);
+--sh:0 10px 30px rgba(0,0,0,.35);--shf:0 12px 28px rgba(0,0,0,.5);--shi:0 30px 60px rgba(0,0,0,.55)}
+:root[data-mode=dark] .tp,:root[data-mode=dark] .pill b{filter:brightness(1.6) saturate(1.1)}
+:root[data-mode=dark] .dark{border-block:1px solid #1A2540}
+:root[data-mode=dark] .feat{background:linear-gradient(150deg,#33278A,#1B1650)}
+:root[data-mode=dark] .rk.adv{border-color:#3B3A7A}:root[data-mode=dark] .rk.adv .big{color:#A5B4FC}
+:root[data-mode=dark] .rk .big,:root[data-mode=dark] .stats b,:root[data-mode=dark] .eq b{color:#2DD4BF}
+:root[data-mode=dark] .ghost{opacity:.1}
+:root[data-mode=dark] .island{border:1px solid #22304D}
+.feat>.ytag,.feat>.btn{align-self:flex-start}
+@media(max-width:1320px){.nav .btn-o{display:none}}
+.mode{width:44px;height:44px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.mode svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mode .sun,:root[data-mode=dark] .mode .moon{display:none}:root[data-mode=dark] .mode .sun{display:block}
+body,.card,.nav>div,.stats,.rk,.ex,.svc,details,.tbl{transition:background-color .3s,border-color .3s}
+@media(prefers-reduced-motion:reduce){body,.card,.nav>div,.stats,.rk,.ex,.svc,details,.tbl{transition:none}}
+</style>
+<script>{const r=document.documentElement;let m=null;try{m=localStorage.getItem('pd-mode')}catch(e){}
+const sys=()=>r.dataset.theme==='dark'||r.dataset.theme==='light'?r.dataset.theme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+r.dataset.mode=m||sys();
+if(!m){new MutationObserver(()=>{let k=null;try{k=localStorage.getItem('pd-mode')}catch(e){}if(!k)r.dataset.mode=sys()}).observe(r,{attributes:true,attributeFilter:['data-theme']})}}</script>
+</head>
+<body>
+<div class="bar"><b>دليلك للتطوير المهني</b><span class="bt">مبني على دليل احتساب نقاط التطوير المهني للترقية في لائحة الوظائف التعليمية<i>·</i><a href="https://niepd.gov.sa/pd-guide">صفحة الدليل في المعهد الوطني</a></span></div>
+
+<nav class="nav"><div>
+  <a class="logo" href="#top"><img class="lg-l" src="logo.png" alt="شعار دليلك للتطوير المهني" width="62" height="62"><img class="lg-d" src="logo-dark.png" alt="" width="62" height="62" aria-hidden="true"><span><b>دليلك للتطوير المهني</b><small>للمعلمين والمعلمات</small></span></a>
+  <div class="links"><a href="#vessels" class="on">الأوعية</a><a href="#rules-calc">قاعدة الاحتساب</a><a href="#table">الجدول التفصيلي</a><a href="#calc">الحاسبة</a><a href="#min">الحد الأدنى</a><a href="#examples">النماذج</a></div>
+  <button class="mode" id="mode" type="button" aria-label="تبديل النمط الليلي" title="النمط الليلي"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <a class="btn btn-o" href="#faq">أسئلة شائعة</a>
+  <a class="btn btn-p" href="#calc">احسب نقاطك</a>
+</div></nav>
+
+<main id="top">
+<section class="wrap hero">
+  <div>
+    <span class="pill"><b>مجاني</b>حاسبة فورية · بدون تسجيل</span>
+    <h1>احسب نقاط <span class="mark">تطويرك</span> المهني بثقة</h1>
+    <p class="lead">كل ما يحتاجه المعلم والمعلمة لفهم أوعية التطوير المهني، وطريقة احتساب كل نشاط، والحد الأدنى المطلوب للترقية في سلم الوظائف التعليمية.</p>
+    <div class="ctas">
+      <a class="cta p" href="#calc"><i>＋</i><span><b>احسب نقاطك الآن</b><small>أضف أنشطتك · النتيجة فوراً</small></span></a>
+      <a class="cta s" href="#vessels"><i>☰</i><span><b>تصفّح الأوعية الستة</b><small>16 نشاطاً معتمداً</small></span></a>
+    </div>
+    <div class="stats">
+      <div><b>6</b><span>أوعية معتمدة</span></div>
+      <div><b>1 = 1</b><span>نقطة لكل ساعة</span></div>
+      <div><b>25</b><span>نقطة سنوياً على الأقل</span></div>
+      <div><b>5</b><span>ساعات = يوم واحد</span></div>
+    </div>
+  </div>
+  <div class="island">
+    <span class="chip c1"><i>✓</i>احتساب حسب الدليل</span>
+    <div class="hd"><h3>📁 ملف نقاطك</h3><span class="tagd">مثال توضيحي</span></div>
+    <div class="row"><i style="background:rgba(14,159,181,.2);color:#5DD8EA">ت</i><div><b>برنامج تدريبي مباشر · مستفيد</b><small>3 أيام بلا ساعات = 15 ساعة · <span style="color:var(--ok)">في التخصص</span></small></div><em>+15</em></div>
+    <div class="row"><i style="background:rgba(22,163,74,.2);color:#6EE7A0">و</i><div><b>تنفيذ ورشة عمل</b><small>3 ساعات · نقطة لكل ساعة</small></div><em>+3</em></div>
+    <div class="row"><i style="background:rgba(249,115,22,.2);color:#FDBA74">ش</i><div><b>تنفيذ درس تطبيقي</b><small>بتكليف رسمي من مكتب التعليم</small></div><em>+4</em></div>
+    <div class="row fade"><i style="background:rgba(236,72,153,.2);color:#F9A8D4">إ</i><div><b>بحث إجرائي مشترك بين اثنين</b><small>7 نقاط لكل منفذ</small></div><em>+7</em></div>
+    <div class="prog"><div class="t"><span>المجموع 29 من 175</span><span>معلم متقدم · بكالوريوس</span></div><div class="track"><span style="width:17%"></span></div></div>
+    <span class="chip c2"><i>⏱</i>اليوم = 5 ساعات</span>
+  </div>
+</section>
+
+<section class="wrap band" id="vessels" style="padding-top:24px">
+  <div class="label">أوعية التطوير المهني</div>
+  <h2>ستة أوعية، <em>ولكل نشاط</em> طريقة احتساب</h2>
+  <p class="sub">صنّف المعهد الوطني للتطوير المهني التعليمي الأنشطة في ستة أوعية بحسب خصائصها المشتركة. اضغط «تفاصيل» لترى الضوابط في الجدول.</p>
+  <div class="grid3" id="vcards"></div>
+</section>
+
+<section class="wrap band" id="rules-calc" style="padding-top:0">
+  <div class="label">قاعدة الاحتساب</div>
+  <div class="bento">
+    <div class="feat">
+      <span class="ytag">القاعدة الذهبية</span>
+      <h3>النقطة = ساعة تطوير مهني</h3>
+      <p>تُحسب الأنشطة بالساعات، وإذا خلت الشهادة من عدد الساعات يُحتسب اليوم الواحد خمس ساعات.</p>
+      <ul class="checks">
+        <li>تجمع النقاط منفذاً أو مستفيداً</li>
+        <li>يُستفاد من النقاط لترقية واحدة فقط</li>
+        <li>لا يُحتسب ما هو من مهامك الوظيفية</li>
+        <li>لا يُقبل نشاط ينتهي بمؤهل علمي</li>
+        <li>لا تتزامن الأنشطة في التاريخ والفترة</li>
+        <li>توثيق رسمي بختم الجهة المنفذة</li>
+      </ul>
+      <div class="inner"><div><b>×2</b><span>منفذ التدريب لكل ساعة</span></div><div><b>×1</b><span>مستفيد التدريب لكل ساعة</span></div><div><b>25</b><span>نقطة سنوياً كحد أدنى</span></div></div>
+      <a class="btn ybtn" href="#calc">جرّب الحاسبة</a>
+    </div>
+    <div class="stack2">
+      <div class="card"><span class="ghost" style="color:#16A34A">م</span>
+        <div class="ct"><span class="tile" style="background:rgba(22,163,74,.12);color:#16A34A"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><span class="tp" style="background:rgba(22,163,74,.12);color:#15803D">منفذ أم مستفيد؟</span></div>
+        <h3>التنفيذ يضاعف التدريب</h3>
+        <p>في التدريب المباشر والإلكتروني يحصل المنفذ على نقطتين لكل ساعة، والمستفيد على نقطة.</p>
+        <div class="big" style="color:#16A34A">10 ساعات <small>= 20 نقطة للمنفذ</small></div>
+      </div>
+      <div class="card"><span class="ghost" style="color:#F97316">ش</span>
+        <div class="ct"><span class="tile" style="background:rgba(249,115,22,.12);color:#F97316"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg></span><span class="tp" style="background:rgba(249,115,22,.12);color:#C2410C">التشارك في الإنتاج</span></div>
+        <h3>تقسيم النقاط عند المشاركة</h3>
+        <p style="margin-bottom:6px">الأوراق العلمية والبحوث الإجرائية:</p>
+        <div class="split"><div style="background:var(--warm)"><b style="color:#C2410C">10</b>منفرد</div><div style="background:var(--warm)"><b style="color:#C2410C">7</b>لكل من اثنين</div><div style="background:var(--warm)"><b style="color:#C2410C">3</b>لكل منفذ (3+)</div></div>
+        <p style="margin-bottom:6px">المؤلفات التخصصية والحقائب التدريبية:</p>
+        <div class="split" style="margin-bottom:0"><div style="background:var(--warm)"><b style="color:#C2410C">15</b>منفرد</div><div style="background:var(--warm)"><b style="color:#C2410C">10</b>لكل من اثنين</div><div style="background:var(--warm)"><b style="color:#C2410C">5</b>لكل منفذ (3+)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap band" id="table" style="padding-top:0">
+  <div class="label">الجدول التفصيلي</div>
+  <h2>ضوابط احتساب <em>كل نشاط</em> وتوثيقه</h2>
+  <p class="sub">النقاط، والحد الأدنى للمدة، والشواهد التي يطلبها الدليل لكل نشاط.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="tbl"><table class="stack"><thead><tr><th>النشاط</th><th>المستفيد</th><th>المنفذ</th><th>الحد الأدنى</th><th>التوثيق المطلوب</th></tr></thead><tbody id="tbody"></tbody></table></div>
+</section>
+
+<section class="dark band" id="calc">
+  <div class="wrap">
+    <div class="label">الحاسبة</div>
+    <h2>احسب نقاطك <em>واعرف الباقي</em> للترقية</h2>
+    <p class="sub">اختر رتبتك ومؤهلك، ثم أضف أنشطتك واحداً تلو الآخر. تُحفظ القائمة في متصفحك فقط.</p>
+    <div class="calc">
+      <div class="panel">
+        <h3>أضف نشاطاً</h3>
+        <div class="f1"><label class="fl" for="rank">رتبتك ومؤهلك</label><select id="rank"></select></div>
+        <div class="f1"><label class="fl" for="act">النشاط</label><select id="act"></select></div>
+        <div class="f1"><span class="fl">دورك في النشاط</span><div class="seg" id="role"><button type="button" data-r="ben">مستفيد / حاضر</button><button type="button" data-r="exe">منفذ</button></div></div>
+        <div class="f2">
+          <div><label class="fl" for="amt" id="amtL">عدد الساعات</label><input id="amt" type="number" min="1" step="1" value="10" inputmode="numeric"></div>
+          <div id="unitBox"><label class="fl" for="unit">الوحدة</label><select id="unit"><option value="h">ساعات</option><option value="d">أيام (اليوم = 5 ساعات)</option></select></div>
+          <div id="shBox" hidden><label class="fl" for="sh">عدد المنفذين</label><select id="sh"><option value="1">منفرد</option><option value="2">اثنان</option><option value="3">ثلاثة فأكثر</option></select></div>
+        </div>
+        <label class="ck"><input type="checkbox" id="spec" checked>النشاط في تخصصي الذي أمارسه</label>
+        <div class="warn" id="warn"></div>
+        <div class="prev">نقاط هذا النشاط: <b id="pv">0</b></div>
+        <button class="btn btn-p" id="add" type="button" style="width:100%;justify-content:center">＋ أضف إلى ملفي</button>
+        <ul class="list" id="list"></ul>
+        <div class="tools"><button type="button" id="demo">تحميل مثال</button><button type="button" id="undo">تراجع</button><button type="button" id="clear">مسح الكل</button></div>
+        <div class="myfile">
+          <div class="mfh"><b>ملفي الشخصي</b><small>احفظ أنشطتك في ملف عندك، وافتحه من أي جهاز</small></div>
+          <label class="fl" for="who">اسمك (اختياري، يظهر في اسم الملف)</label>
+          <input id="who" type="text" maxlength="40" placeholder="مثال: أحمد سعيد" autocomplete="name">
+          <div class="mfb">
+            <button type="button" class="btn btn-p" id="saveF"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>حفظ ملفي</button>
+            <button type="button" class="btn mfo" id="openF"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>فتح ملفي</button>
+            <input type="file" id="fileIn" accept=".json,application/json" hidden>
+          </div>
+          <p class="mfs" id="mfs" role="status">بياناتك تبقى في جهازك فقط، ولا تُرسل لأي جهة.</p>
+        </div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <h3>نتيجتك</h3>
+        <div class="total"><b id="tot">0</b><span id="totOf">من 200 نقطة</span></div>
+        <span class="verdict" id="verdict"></span>
+        <div id="meters"></div>
+        <p class="note">الحاسبة تقديرية للمساعدة في التخطيط. الاعتماد النهائي للجهة المختصة وفق الدليل والشواهد الرسمية. ويُشترط كذلك تحقيق 25 نقطة سنوياً على الأقل خلال مدة جواز الترقية.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap band" id="min">
+  <div class="label">الحد الأدنى للترقية</div>
+  <h2>كم نقطة <em>تحتاج</em> قبل الترقية؟</h2>
+  <p class="sub">تُجمع النقاط خلال مدة بقائك في رتبتك الحالية، وتختلف بحسب الرتبة والمؤهل.</p>
+  <div class="ranks" id="ranks"></div>
+</section>
+
+<section class="wrap band" id="examples" style="padding-top:0">
+  <div class="label">النماذج</div>
+  <h2>نماذج احتساب <em>محلولة</em></h2>
+  <p class="sub">حالات شائعة يمر بها المعلمون والمعلمات، محسوبة خطوة بخطوة وفق الدليل.</p>
+  <div class="grid3" id="exs"></div>
+  <div class="label" style="margin-top:44px">شواهد التوثيق</div>
+  <div class="grid3" id="docs"></div>
+</section>
+
+<section class="dark band" id="controls">
+  <div class="wrap">
+    <div class="label">الضوابط العامة</div>
+    <h2>عشرة ضوابط <em>تحكم</em> قبول النقاط</h2>
+    <p class="sub">قبل أن تضيف أي نشاط إلى ملفك، تأكد أنه يحقق هذه الضوابط.</p>
+    <ol class="rules">
+      <li>أن يكون النشاط في المجال التعليمي التربوي</li>
+      <li>متوافقاً مع طبيعة العمل أو التخصص</li>
+      <li>مرتبطاً بالمعايير والمسارات المهنية للمعلمين</li>
+      <li>أن تكون الأوعية والأنشطة معتمدة من المعهد</li>
+      <li>ألا يكون منتهياً بمؤهل علمي</li>
+      <li>ألا يكون من المهام النظامية لشاغل الوظيفة</li>
+      <li>تُحتسب النقاط بمعادلة «النقطة = ساعة تطوير مهني»</li>
+      <li>تُحتسب نقاط مدة البقاء في الرتبة مرة واحدة فقط</li>
+      <li>تُجمع النقاط تراكمياً منفذاً أو مستفيداً</li>
+      <li>تحقيق 25 نقطة سنوياً على الأقل خلال مدة جواز الترقية</li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap band" id="faq">
+  <div class="label">أسئلة شائعة</div>
+  <h2>أسئلة يطرحها <em>المعلمون والمعلمات</em></h2>
+  <div style="margin-top:20px">
+    <details><summary>هل يجب أن تكون نقاط التنفيذ (25 نقطة) في تخصصي؟</summary><p>لا. يمكن أن تأتي من أي نشاط معتمد في الدليل، سواء في التخصص أو في مجالات العمل الأخرى. وهي شرط للمعلم المتقدم المترقي إلى خبير.</p></details>
+    <details><summary>شهادتي لا تذكر عدد الساعات، كيف تُحسب؟</summary><p>يُحتسب اليوم التدريبي الواحد خمس ساعات تطوير مهني، أي خمس نقاط للمستفيد.</p></details>
+    <details><summary>هل أحتفظ بالنقاط الزائدة للترقية القادمة؟</summary><p>لا. النقاط المكتسبة تُستخدم للترقية الحالية فقط، ويبدأ الرصيد من جديد في دورة الترقية التالية.</p></details>
+    <details><summary>ما المقصود بالتخصص والتدريب المباشر؟</summary><p>التخصص هو تخصص المؤهل المعتمد في نظام فارس، والتدريب المباشر هو التدريب الحضوري، منفذاً كنت أو مستفيداً.</p></details>
+    <details><summary>هل يُقبل دبلوم أو دراسات عليا كنشاط؟</summary><p>لا يُقبل النشاط الذي ينتهي بمؤهل علمي، مثل الدبلوم أو الدراسات العليا.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>دليلك للتطوير المهني · ملخص مبسّط لأنشطة التطوير المهني التعليمي · ارجع دائماً إلى <a href="https://niepd.gov.sa/pd-guide">الدليل الرسمي</a> · 2026<div class="credit" dir="ltr">Designed by : <b>Ahmed Saeed</b></div></footer>
+
+<script>
+{
+const V=[
+ {k:'t',n:'التدريب',g:'ت',c:'#0E9FB5',tag:'مباشر · إلكتروني',d:'برامج تدريبية حضورية أو عن بعد، والمنفذ يأخذ ضعف نقاط المستفيد.',big:'1 أو 2',u:'نقطة / ساعة',m:'حد أدنى 10 ساعات حضورياً · 6 ساعات عن بعد',ic:'<path d="M2 3h20v14H2z"/><path d="M8 21h8M12 17v4"/>'},
+ {k:'w',n:'ورش العمل',g:'و',c:'#16A34A',tag:'حضور · تنفيذ',d:'ورش تطبيقية في المجال التعليمي التربوي لا تقل عن ساعتين.',big:'1',u:'نقطة / ساعة',m:'للحاضر والمنفذ · حد أدنى ساعتان',ic:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>'},
+ {k:'r',n:'القراءة الموجهة',g:'ق',c:'#8B5CF6',tag:'بتوجيه رسمي',d:'قراءة يوجهك إليها المشرف أو الرئيس المباشر، مع تقرير يلخصها.',big:'1',u:'نقطة / قراءة',m:'تقرير معتمد من الرئيس المباشر أو المشرف',ic:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'},
+ {k:'s',n:'التعلم التشاركي',g:'ش',c:'#F97316',tag:'دروس · زيارات · بحث الدرس',d:'تعلم مع الزملاء: دروس تطبيقية، زيارات ميدانية، ودورة بحث الدرس.',big:'2 إلى 10',u:'نقاط / نشاط',m:'بحث الدرس 10 نقاط لكل عضو في الفريق',ic:'<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.8"/>'},
+ {k:'m',n:'الملتقيات',g:'م',c:'#3B82F6',tag:'للمستفيد',d:'مؤتمرات ولقاءات تربوية ومحاضرات وندوات بموافقة صاحب الصلاحية.',big:'2 أو 3',u:'نقاط',m:'المؤتمر 3 نقاط لكل يوم · اللقاء 2 لكل يوم',ic:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>'},
+ {k:'p',n:'الإنتاج المعرفي',g:'إ',c:'#DB2777',tag:'للمنفذ',d:'أوراق علمية وبحوث إجرائية ومؤلفات تخصصية وحقائب تدريبية معتمدة.',big:'10 أو 15',u:'نقطة / إنتاج',m:'تُقسم النقاط عند التشارك في التنفيذ',ic:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'}
+];
+const A=[
+ {id:'t1',v:'t',n:'التدريب المباشر',ty:'h',ben:1,exe:2,min:10,dt:1,minT:'10 ساعات (يومان)',doc:'المستفيد: شهادة أو مشهد حضور أو اجتياز · المنفذ: تكليف رسمي وشهادة تنفيذ'},
+ {id:'t2',v:'t',n:'التدريب الإلكتروني (عن بعد)',ty:'h',ben:1,exe:2,min:6,minT:'6 ساعات على يومين',doc:'المتزامن: شهادة أو مشهد حضور · غير المتزامن: شهادة اجتياز · المنفذ: تكليف وشهادة تنفيذ'},
+ {id:'w1',v:'w',n:'ورشة عمل',ty:'h',ben:1,exe:1,min:2,minT:'ساعتان',doc:'الحضور: شهادة أو مشهد · التنفيذ: تكليف رسمي وشهادة تنفيذ'},
+ {id:'r1',v:'r',n:'قراءة موجهة',ty:'c',ben:null,exe:1,u:'قراءة',minT:'—',doc:'توجيه رسمي من المشرف أو الرئيس المباشر، وتقرير يلخص القراءة ويوثق مصدرها'},
+ {id:'s1',v:'s',n:'درس تطبيقي',ty:'c',ben:2,exe:4,u:'درس',minT:'—',doc:'الحضور: توثيق من مكتب التعليم أو الإشراف · التنفيذ: تكليف رسمي وتوثيق'},
+ {id:'s2',v:'s',n:'زيارة ميدانية',ty:'c',ben:3,exe:null,u:'زيارة',minT:'—',doc:'موافقة رسمية من الوزارة أو إدارة/مكتب التعليم، وتوثيق من جهة الزيارة'},
+ {id:'s3',v:'s',n:'دورة بحث الدرس',ty:'c',ben:2,exe:10,u:'درس / دورة',bl:'حاضر من خارج الفريق',el:'عضو الفريق',minT:'—',doc:'توثيق التنفيذ واعتماده من مكتب التعليم أو الإشراف وفق ضوابط المعهد'},
+ {id:'m1',v:'m',n:'مؤتمر',ty:'d',ben:3,exe:null,u:'يوم',minT:'—',doc:'موافقة صاحب الصلاحية، وشهادة أو مشهد حضور'},
+ {id:'m2',v:'m',n:'لقاء تربوي',ty:'d',ben:2,exe:null,u:'يوم',minT:'—',doc:'موافقة صاحب الصلاحية، وشهادة أو مشهد حضور'},
+ {id:'m3',v:'m',n:'محاضرة',ty:'c',ben:2,exe:null,u:'محاضرة',minT:'—',doc:'موافقة صاحب الصلاحية، وشهادة أو مشهد حضور'},
+ {id:'m4',v:'m',n:'ندوة',ty:'c',ben:2,exe:null,u:'ندوة',minT:'—',doc:'موافقة صاحب الصلاحية، وشهادة أو مشهد حضور'},
+ {id:'p1',v:'p',n:'ورقة علمية',ty:'c',ben:null,exe:10,sh:[10,7,3],u:'ورقة',minT:'—',doc:'قبولها في مؤتمر أو لقاء تربوي أو نشرها في وعاء محكّم'},
+ {id:'p2',v:'p',n:'بحث إجرائي',ty:'c',ben:null,exe:10,sh:[10,7,3],u:'بحث',minT:'—',doc:'تحكيم من مختصَّين اثنين على الأقل، واعتماد من الوزارة أو إدارة/مكتب التعليم'},
+ {id:'p3',v:'p',n:'مؤلف تخصصي',ty:'c',ben:null,exe:15,sh:[15,10,5],u:'مؤلف',minT:'—',doc:'ضمن مجال العمل أو التخصص، مع فسح من وزارة الإعلام'},
+ {id:'p4',v:'p',n:'حقيبة تدريبية',ty:'c',ben:null,exe:15,sh:[15,10,5],u:'حقيبة',minT:'—',doc:'ضمن مجال العمل أو التخصص، ومعتمدة من المعهد الوطني'}
+];
+const R=[
+ {n:'معلم / معلم ممارس',q:'بكالوريوس',t:200,s:50,d:50,e:0},
+ {n:'معلم ممارس',q:'ماجستير',t:175,s:50,d:40,e:0},
+ {n:'معلم ممارس',q:'دكتوراه',t:150,s:50,d:30,e:0},
+ {n:'معلم متقدم',q:'بكالوريوس',t:175,s:50,d:40,e:25},
+ {n:'معلم متقدم',q:'ماجستير',t:150,s:50,d:30,e:25},
+ {n:'معلم متقدم',q:'دكتوراه',t:125,s:50,d:20,e:25}
+];
+const vOf=k=>V.find(v=>v.k===k), aOf=id=>A.find(a=>a.id===id);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* vessel cards */
+$('vcards').innerHTML=V.map(v=>{const acts=A.filter(a=>a.v===v.k);return `<article class="card"><span class="ghost" style="color:${v.c}">${v.g}</span>
+<div class="ct"><span class="tile" style="background:${v.c}1F;color:${v.c}"><svg viewBox="0 0 24 24">${v.ic}</svg></span><span class="tp" style="background:${v.c}1F;color:${v.c}">${v.tag}</span></div>
+<h3>${v.n}</h3><p>${v.d}</p><div class="big" style="color:${v.c}">${v.big} <small>${v.u}</small></div><div class="meta">${v.m}</div>
+<ul class="acts">${acts.map(a=>`<li><span>${a.n}</span><b>${pts(a)}</b></li>`).join('')}</ul>
+<div class="btns"><a class="hb" style="background:${v.c}" href="#calc" data-pick="${acts[0].id}">احسب</a><a class="gb" href="#table" data-tab="${v.k}">تفاصيل</a></div></article>`}).join('');
+function pts(a){const unit=a.ty==='h'?'ساعة':(a.u||'');if(a.sh)return a.sh[0]+' / '+unit;const p=[];if(a.ben!=null)p.push(a.ben);if(a.exe!=null&&a.exe!==a.ben)p.push(a.exe);return p.join(' أو ')+' / '+unit}
+
+/* table */
+let tab='all';
+function drawTable(){$('tabs').innerHTML=[{k:'all',n:'الكل'},...V].map(v=>`<button type="button" class="${tab===v.k?'on':''}" data-t="${v.k}">${v.n}</button>`).join('');
+$('tbody').innerHTML=A.filter(a=>tab==='all'||a.v===tab).map(a=>{const v=vOf(a.v),u=a.ty==='h'?'لكل ساعة':'لكل '+a.u;
+const ben=a.ben==null?'—':`<b class="n">${a.ben} ${a.ben===1?'نقطة':'نقاط'}</b> ${u}`;
+const exe=a.exe==null?'—':(a.sh?`<b class="n">${a.sh.join(' / ')}</b> منفرد / اثنان / 3+`:`<b class="n">${a.exe} ${a.exe===1?'نقطة':a.exe>10?'نقطة':'نقاط'}</b> ${u}`);
+return `<tr><td data-l="النشاط"><span class="dot" style="background:${v.c}"></span><b>${a.n}</b><br><small style="color:var(--muted)">${v.n}</small></td><td data-l="المستفيد">${ben}</td><td data-l="المنفذ">${exe}</td><td data-l="الحد الأدنى">${a.minT}</td><td data-l="التوثيق" style="color:var(--muted)">${a.doc}</td></tr>`}).join('')}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;drawTable()}});
+drawTable();
+
+/* ranks */
+$('ranks').innerHTML=R.map(r=>`<div class="rk ${r.e?'adv':''}"><h3>${r.n}</h3><small>${r.q}</small><div class="big">${r.t} <small>نقطة</small></div><ul class="req"><li><span>في التخصص الذي تمارسه</span><b>${r.s}+</b></li><li><span>تدريب مباشر (منفذ أو مستفيد)</span><b>${r.d}+</b></li>${r.e?`<li><span>منفذاً لأنشطة التطوير المهني</span><b>${r.e}+</b></li>`:''}</ul></div>`).join('');
+
+/* examples */
+const EX=[
+ {v:'t',h:'دورة حضورية 3 أيام بلا ساعات',p:'الشهادة لا تذكر الساعات، فيُحتسب اليوم خمس ساعات.',e:'3 × 5 ساعات × 1',r:'15 نقطة'},
+ {v:'t',h:'تنفيذ برنامج تدريبي مباشر 10 ساعات',p:'المنفذ يأخذ نقطتين لكل ساعة، وتُحتسب ضمن التدريب المباشر ونقاط التنفيذ.',e:'10 ساعات × 2',r:'20 نقطة'},
+ {v:'m',h:'حضور مؤتمر تربوي يومين',p:'المؤتمرات للمستفيد بثلاث نقاط عن كل يوم حضور.',e:'2 يوم × 3',r:'6 نقاط'},
+ {v:'s',h:'حضور 3 دروس تطبيقية',p:'نقطتان لكل درس، بتوثيق من مكتب التعليم أو الإشراف.',e:'3 دروس × 2',r:'6 نقاط'},
+ {v:'p',h:'بحث إجرائي مشترك بين معلمَين',p:'تُقسم نقاط البحث عند التشارك: 7 نقاط لكل منهما.',e:'منفذان · لكلٍّ',r:'7 نقاط'},
+ {v:'p',h:'حقيبة تدريبية أعدّها 4 معلمين',p:'إذا زاد المنفذون عن اثنين يأخذ كل واحد 5 نقاط.',e:'4 منفذين · لكلٍّ',r:'5 نقاط'}
+];
+$('exs').innerHTML=EX.map((x,i)=>{const v=vOf(x.v);return `<div class="ex"><span class="tp" style="background:${v.c}1F;color:${v.c}">نموذج ${i+1} · ${v.n}</span><h4>${x.h}</h4><p>${x.p}</p><div class="eq"><span>${x.e}</span><b>= ${x.r}</b></div></div>`}).join('');
+const DOCS=[
+ ['#0E9FB5','شهادة أو مشهد حضور','للتدريب والورش والملتقيات'],
+ ['#16A34A','تكليف رسمي + شهادة تنفيذ','لكل نشاط تنفذه أنت'],
+ ['#8B5CF6','توجيه رسمي + تقرير قراءة','للقراءة الموجهة'],
+ ['#3B82F6','موافقة صاحب الصلاحية','قبل حضور المؤتمرات واللقاءات'],
+ ['#DB2777','تحكيم من مختصَّين اثنين','للبحوث الإجرائية'],
+ ['#F97316','فسح أو اعتماد من المعهد','للمؤلفات والحقائب التدريبية']
+];
+$('docs').innerHTML=DOCS.map(d=>`<div class="svc"><span class="tile" style="background:${d[0]}1F;color:${d[0]}"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></span><div><b>${d[1]}</b><small>${d[2]}</small></div></div>`).join('');
+
+/* calculator */
+let items=[],hist=[],role='ben';
+try{const s=JSON.parse(localStorage.getItem('pd-items')||'null');if(Array.isArray(s))items=s.filter(x=>aOf(x.id))}catch(e){}
+let rankI=3;try{const r=+localStorage.getItem('pd-rank');if(r>=0&&r<R.length&&localStorage.getItem('pd-rank')!==null)rankI=r}catch(e){}
+$('rank').innerHTML=R.map((r,i)=>`<option value="${i}">${r.n} · ${r.q} — ${r.t} نقطة</option>`).join('');$('rank').value=rankI;
+$('act').innerHTML=V.map(v=>`<optgroup label="${v.n}">${A.filter(a=>a.v===v.k).map(a=>`<option value="${a.id}">${a.n}</option>`).join('')}</optgroup>`).join('');
+function save(){try{localStorage.setItem('pd-items',JSON.stringify(items));localStorage.setItem('pd-rank',rankI)}catch(e){}}
+function calcPts(x){const a=aOf(x.id);let hrs=x.amt;if(a.ty==='h'&&x.unit==='d')hrs=x.amt*5;
+ if(a.sh)return {p:a.sh[Math.min(x.sh,3)-1]*x.amt,hrs};
+ const per=x.role==='exe'?a.exe:a.ben;return {p:(per||0)*(a.ty==='h'?hrs:x.amt),hrs}}
+function form(){const a=aOf($('act').value),bs=$('role').querySelectorAll('button');
+ bs[0].textContent=a.bl||'مستفيد / حاضر';bs[1].textContent=a.el||'منفذ';
+ bs[0].disabled=a.ben==null;bs[1].disabled=a.exe==null;
+ if(a.ben==null)role='exe';else if(a.exe==null)role='ben';
+ bs.forEach(b=>b.classList.toggle('on',b.dataset.r===role));
+ $('unitBox').hidden=a.ty!=='h';$('shBox').hidden=!a.sh;
+ $('amtL').textContent=a.ty==='h'?($('unit').value==='d'?'عدد الأيام':'عدد الساعات'):a.ty==='d'?'عدد أيام الحضور':'العدد ('+a.u+')';
+ const x=cur(),r=calcPts(x);$('pv').textContent=r.p;
+ $('warn').textContent=(a.min&&r.hrs<a.min)?`تنبيه: الحد الأدنى لهذا النشاط ${a.minT}، وقد لا يُقبل بأقل من ذلك.`:'';}
+function cur(){return {id:$('act').value,role,amt:Math.max(1,Math.round(+$('amt').value||1)),unit:$('unit').value,sh:+$('sh').value,spec:$('spec').checked}}
+function draw(){const r=R[rankI];let t=0,s=0,d=0,e=0;
+ $('list').innerHTML=items.length?items.map((x,i)=>{const a=aOf(x.id),c=calcPts(x);t+=c.p;if(x.spec)s+=c.p;if(a.dt)d+=c.p;if(x.role==='exe')e+=c.p;
+ const desc=a.ty==='h'?`${c.hrs} ساعة`:`${x.amt} ${esc(a.u)}`;const rl=x.role==='exe'?(a.el||'منفذ'):(a.bl||'مستفيد');
+ return `<li><div><b>${esc(a.n)}</b><small>${rl} · ${desc}${a.sh?' · '+(['منفرد','اثنان','3+'][Math.min(x.sh,3)-1]):''}${x.spec?' · في التخصص':''}</small></div><em>+${c.p}</em><button class="x" type="button" data-i="${i}" aria-label="حذف">×</button></li>`}).join(''):'<li class="empty">لم تضف أي نشاط بعد. ابدأ من النموذج أعلاه أو حمّل مثالاً.</li>';
+ $('tot').textContent=t;$('totOf').textContent=`من ${r.t} نقطة`;
+ const M=[['الإجمالي',t,r.t],['في التخصص',s,r.s],['تدريب مباشر',d,r.d]];if(r.e)M.push(['منفذاً لأنشطة التطوير',e,r.e]);
+ $('meters').innerHTML=M.map(m=>`<div class="meter ${m[1]>=m[2]?'done':''}"><div class="t"><b>${m[0]}</b><span>${m[1]} / ${m[2]}${m[1]>=m[2]?' ✓':''}</span></div><div class="track"><span style="width:${Math.min(100,m[1]/m[2]*100)}%"></span></div></div>`).join('');
+ const ok=M.every(m=>m[1]>=m[2]),left=Math.max(0,r.t-t),vd=$('verdict');
+ vd.textContent=ok?'مكتمل: حققت الحد الأدنى من النقاط':left?`باقي ${left} نقطة على الإجمالي`:'الإجمالي مكتمل، راجع الشروط الفرعية';
+ vd.style.background=ok?'rgba(74,222,128,.15)':'rgba(250,204,21,.14)';vd.style.color=ok?'var(--ok)':'var(--gold)';save()}
+$('role').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled){role=b.dataset.r;form()}});
+['act','amt','unit','sh','spec'].forEach(id=>$(id).addEventListener('input',form));
+$('act').addEventListener('change',()=>{const a=aOf($('act').value);$('amt').value=a.ty==='h'?(a.min||2):1;form()});
+$('rank').addEventListener('change',()=>{rankI=+$('rank').value;draw()});
+$('add').addEventListener('click',()=>{hist.push(items.slice());items.push(cur());draw()});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.x');if(b){hist.push(items.slice());items.splice(+b.dataset.i,1);draw()}});
+$('undo').addEventListener('click',()=>{if(hist.length){items=hist.pop();draw()}});
+$('clear').addEventListener('click',()=>{if(items.length){hist.push(items.slice());items=[];draw()}});
+$('demo').addEventListener('click',()=>{hist.push(items.slice());items=[
+ {id:'t1',role:'ben',amt:3,unit:'d',sh:1,spec:true},{id:'t1',role:'exe',amt:10,unit:'h',sh:1,spec:true},{id:'t2',role:'ben',amt:12,unit:'h',sh:1,spec:true},
+ {id:'w1',role:'exe',amt:3,unit:'h',sh:1,spec:false},{id:'s1',role:'exe',amt:1,unit:'h',sh:1,spec:true},{id:'m1',role:'ben',amt:2,unit:'h',sh:1,spec:false},{id:'p2',role:'exe',amt:1,unit:'h',sh:2,spec:true}];draw()});
+document.addEventListener('click',e=>{const p=e.target.closest('[data-pick]');if(p){$('act').value=p.dataset.pick;$('act').dispatchEvent(new Event('change'))}
+ const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;drawTable()}});
+/* active nav */
+const links=[...document.querySelectorAll('.links a')];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+['vessels','rules-calc','table','calc','min','examples'].forEach(id=>io.observe($(id)));
+/* my file: save / open */
+let dl=null;
+const st=(t,c)=>{const e=$('mfs');e.textContent=t;e.className='mfs'+(c?' '+c:'')};
+try{const w=localStorage.getItem('pd-who');if(w)$('who').value=w}catch(e){}
+$('who').addEventListener('input',()=>{try{localStorage.setItem('pd-who',$('who').value)}catch(e){}});
+if(window.claude&&claude.use)claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
+else dl={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);return{status:'saved'}}};
+function fileData(){return JSON.stringify({app:'pd-guide-file',v:1,name:$('who').value.trim(),rank:rankI,items,savedAt:new Date().toISOString()},null,1)}
+$('saveF').addEventListener('click',async()=>{
+ if(!items.length){st('أضف نشاطاً واحداً على الأقل قبل حفظ الملف.','err');return}
+ const nm=$('who').value.trim().replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,'-').slice(0,30);
+ const d=new Date(),ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const fn='ملف-التطوير-المهني'+(nm?'-'+nm:'')+'-'+ds+'.json';
+ if(dl){try{await dl.save({filename:fn,data:fileData()});st('تم حفظ ملفك: '+fn,'ok')}
+  catch(e){const c=e&&e.code;
+   if(c==='declined')st('أُلغي الحفظ.','');
+   else if(c==='rate_limited')st('انتظر لحظة ثم حاول مرة أخرى.','err');
+   else if(c==='host_unavailable')st('هذا التطبيق لا يحفظ الملفات. افتح الصفحة من المتصفح أو الكمبيوتر.','err');
+   else copyFallback()}}
+ else copyFallback()});
+async function copyFallback(){try{await navigator.clipboard.writeText(fileData());st('الحفظ غير متاح هنا، فنسخنا ملفك. الصقه في ملف نصي باسم ينتهي بـ .json','ok')}catch(e){st('تعذّر الحفظ في هذا العرض. افتح الصفحة من رابطها مباشرة.','err')}}
+$('openF').addEventListener('click',()=>$('fileIn').click());
+$('fileIn').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ try{if(f.size>500000)throw 0;const o=JSON.parse(await f.text());
+  if(!o||o.app!=='pd-guide-file'||!Array.isArray(o.items))throw 0;
+  const ok=o.items.filter(x=>x&&aOf(x.id)).map(x=>({id:String(x.id),role:x.role==='exe'?'exe':'ben',amt:Math.max(1,Math.min(10000,Math.round(+x.amt)||1)),unit:x.unit==='d'?'d':'h',sh:Math.max(1,Math.min(3,Math.round(+x.sh)||1)),spec:!!x.spec}))
+   .filter(x=>{const a=aOf(x.id);return x.role==='exe'?a.exe!=null:a.ben!=null});
+  hist.push(items.slice());items=ok;
+  const r=Math.round(+o.rank);if(r>=0&&r<R.length){rankI=r;$('rank').value=r}
+  if(typeof o.name==='string'){$('who').value=o.name.slice(0,40);try{localStorage.setItem('pd-who',$('who').value)}catch(e){}}
+  draw();const n=ok.length;st('تم فتح ملفك: '+(n===1?'نشاط واحد':n===2?'نشاطان':n<=10?n+' أنشطة':n+' نشاطاً')+(o.name?' · '+o.name.slice(0,40):''),'ok')}
+ catch(err){st('هذا الملف غير صالح. اختر ملفاً حفظته من هذه الصفحة.','err')}});
+/* mode toggle */
+$('mode').addEventListener('click',()=>{const r=document.documentElement,m=r.dataset.mode==='dark'?'light':'dark';r.dataset.mode=m;try{localStorage.setItem('pd-mode',m)}catch(e){}});
+form();draw();
+}
+</script>
+</body>
+</html>
